@@ -138,6 +138,6 @@
     }
     sammel.hidden = true;
     // Testversion: nichts wird gesendet oder gespeichert.
-    window.location.href = form.getAttribute('action');
+    (window.bwWeiter || function (z) { window.location.href = z; })(form.getAttribute('action'));
   });
 })();

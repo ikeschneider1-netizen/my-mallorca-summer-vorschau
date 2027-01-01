@@ -1,0 +1,72 @@
+@font-face { font-family: "Bodoni Prada"; src: url(/my-mallorca-summer-vorschau/probe/fonts/bodoni-moda-kursiv.woff2) format("woff2"); font-style: italic; font-weight: 400 700; font-display: swap; }
+.pp { padding: 0; --farbe: #fffaf0; --taube: url(#pp-taube) #a9c5ca; --gelb: #ffcf4d; --akzent: #0b1b25; --hell: #fffaf0; --tinte: #0a2c3a; background: #0b8aa1; color: var(--hell); }
+.flug-anker { height: 0; overflow: hidden; visibility: hidden; }
+.kopf { position: absolute; inset: 0 0 auto; z-index: 58; background: none; } .kopf .logo { color: #fffaf0; } .kopf .nav { position: absolute; right: calc(44 * var(--u) + var(--v)); top: calc(41 * var(--u)); translate: 0 -50%; } .kopf .nav ul { gap: calc(28 * var(--u)); } .kopf .nav a { padding-inline: 0; color: #0a2c3a; font: 400 max(14px, calc(20 * var(--u)))/1.2 Anton, sans-serif; text-transform: uppercase; letter-spacing: .045em; } .kopf .nav a i { font: italic 700 1.14em/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 11; text-transform: none; letter-spacing: -.01em; margin-right: .04em; } .kopf .nav a .n-der { margin-right: .24em; }
+/* Kleine Texte: dieselbe Mischung wie die große Zeile, fein kursiv gegen hart und schmal. Alles beginnt an einer linken Kante (44u). */
+.kopf .logo { position: absolute; left: calc(100% - 1396 * var(--u) - var(--v)); top: calc(22 * var(--u)); display: flex; align-items: baseline; padding: 0; margin: 0; line-height: 1; white-space: nowrap; }
+.lg-f { font: italic 600 calc(33 * var(--u))/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 28; letter-spacing: -.03em; } .lg-g { font: 400 calc(31 * var(--u))/1 Anton, sans-serif; text-transform: uppercase; margin: 0 .1em 0 .12em; letter-spacing: .005em; }
+.lg-g b { font: 400 1.12em/1 "Abril Fatface", serif; text-transform: none; color: #ffcf4d; margin: 0 .01em; }
+/* 1u = 1/1440 der Breite, begrenzt durch die Höhe. Der Satz sitzt rechts unten bündig. */
+:root { --u: min(100vw / 1440, 100vh / 900); --v: clamp(0px, calc((100vw - 1440 * var(--u)) * .26), 84px); }   /* --v: In flachen Fenstern rückt der ganze Satz von der rechten Kante ab. Dieselbe Rechnung steht in prada.js als P.v() */
+.pp-buehne { position: relative; height: 100vh; min-height: 600px; overflow: clip; isolation: isolate; }
+.pp-himmel, .pp-licht { position: absolute; inset: 0; width: 100%; height: 100%; } .pp-licht { z-index: 8; pointer-events: none; mix-blend-mode: screen; }
+.pp-buehne::before, .pp-buehne::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: url(/my-mallorca-summer-vorschau/probe/bilder/dreck-dunkel.webp) center / cover; opacity: .30; z-index: 1; } .pp-buehne::after { background-image: url(/my-mallorca-summer-vorschau/probe/bilder/dreck-hell.webp); opacity: var(--staub, .17); } .pp-satz { z-index: 2; }
+.pp-satz { position: absolute; right: var(--v); bottom: 0; width: calc(1440 * var(--u)); height: calc(900 * var(--u)); }
+.pp-team { position: absolute; z-index: 2; right: 0; top: calc(34 * var(--u)); width: calc(1030 * var(--u)); height: auto; max-width: none; filter: url(#pp-ton); }
+.pp-wort { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--farbe); font-size: 1000px; overflow: visible; }
+.pp-wort { -webkit-mask: url(/my-mallorca-summer-vorschau/probe/bilder/schrift-maske.webp) 0 0 / 118% auto, linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .62)); mask: url(/my-mallorca-summer-vorschau/probe/bilder/schrift-maske.webp) 0 0 / 118% auto, linear-gradient(rgb(0 0 0 / .62), rgb(0 0 0 / .62)); }
+.b3, .b5 { fill: var(--taube); } .b6 { fill: url(#pp-taube-hell) #c2d4d2; } .b1 { fill: var(--r, url(#pp-taube-hell) #c2d4d2); } .b4 { fill: url(#pp-sonne) var(--gelb); }
+.ak-hell { fill: var(--akzent); } .ak-stroke { stroke: #12303f; }
+/* Ein gemeinsames warmes Licht über alles. */
+.pp-waerme { position: absolute; inset: 0; z-index: 7; pointer-events: none; mix-blend-mode: soft-light; background: radial-gradient(circle at calc(100% - 472 * var(--u) - var(--v)) calc(100% - 772 * var(--u)), rgb(255 205 120 / .50), rgb(255 205 120 / .10) calc(400 * var(--u)), transparent calc(560 * var(--u))); }
+/* Hinter der Schrift wird es dunkler, damit helle Buchstaben auf Foto und Meer gleich gut stehen. */
+.pp-tiefe { position: absolute; z-index: 2; left: -100vw; right: calc(-1 * var(--v)); top: calc(352 * var(--u)); height: calc(560 * var(--u)); pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(transparent 2%, rgb(0 84 130 / .62) 9%, rgb(0 80 126 / .84) 18%, rgb(0 92 140 / .46) 46%, transparent 82%); }
+.pp-hinten { z-index: 1; } .pp-druck { z-index: 3; mix-blend-mode: multiply; opacity: .6; } .pp-grund { z-index: 4; } .pp-grund .b { fill-opacity: .9; } .pp-grund .b0, .pp-grund .b2, .pp-grund .b7 { fill-opacity: 1; }
+.pp-titel { position: static; margin: 0; font-weight: 400; } .pp-titel > span { position: absolute; z-index: 1; white-space: nowrap; }
+.pp-titel .pp-lesen { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pp-titel .pp-werde { left: calc(18 * var(--u)); top: calc(132 * var(--u)); font: italic 500 calc(240 * var(--u))/.9 "Bodoni Prada", serif; font-variation-settings: "opsz" 30; letter-spacing: -.07em; }
+.pp-werde i { margin-right: -.17em; font-style: inherit; }
+.pp-klein { font: 400 calc(28 * var(--u))/1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .055em; } .pp-klein b { font-weight: 400; color: #ffdb75; } .pp-titel .pp-klein { left: calc(45 * var(--u)); top: calc(92 * var(--u)); }
+.pp-hey { position: absolute; z-index: 6; margin: 0; left: calc(556 * var(--u)); top: calc(722 * var(--u)); font: 400 calc(46 * var(--u))/1 Anton, sans-serif; display: none; }
+.pp-titel .pp-ort { z-index: 6; left: calc(44 * var(--u)); top: calc(792 * var(--u)); font: italic 600 calc(58 * var(--u))/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 24; letter-spacing: -.03em; } .pp-ort b { font: 400 .86em/1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .005em; margin: 0 .03em; }
+/* Bewerben: klein links unten. Das WhatsApp-Grün 25d366 steckt nur im Zeichen. */
+.pp-los { position: absolute; z-index: 9; left: calc(44 * var(--u)); top: calc(782 * var(--u)); display: grid; justify-items: start; }
+.pp-wa, .pp-link { color: var(--hell); text-decoration: none; white-space: nowrap; min-height: 44px; min-height: max(24px, calc(44 * var(--u))); display: flex; align-items: center; }
+.pp-wa { gap: calc(10 * var(--u)); transition: transform .16s cubic-bezier(.23, 1, .32, 1); } .pp-wa:active { transform: scale(.97); }
+.wa-hoerer { width: calc(30 * var(--u)); height: calc(30 * var(--u)); color: #25d366; flex: none; }
+.wa-text b { font: 400 calc(25 * var(--u))/1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .03em; } .wa-text i { font: italic 700 calc(28 * var(--u))/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 18; letter-spacing: -.02em; margin-left: .04em; }
+.pp-link { font: 400 max(13px, calc(17 * var(--u)))/1.2 Anton, sans-serif; text-transform: uppercase; letter-spacing: .06em; padding-left: calc(40 * var(--u)); text-decoration: underline; text-decoration-thickness: max(1px, calc(1.5 * var(--u))); text-underline-offset: .32em; }
+@media (hover: hover) and (pointer: fine) { .pp-wa:hover, .pp-link:hover { color: var(--gelb); } }
+/* Buchstaben-Verbund */
+.v.c { fill: var(--farbe); } .v.t { fill: var(--taube); } .v.h { fill: url(#pp-taube-hell) #c2d4d2; } .v.s { fill: url(#pp-sonne) var(--gelb); } .v.k { fill: url(#pp-akzent) var(--akzent); }
+[data-satz="b"] .pp-titel .pp-ort { left: auto; right: calc(44 * var(--u)); top: calc(816 * var(--u)); font-size: calc(50 * var(--u)); }
+.pp a:focus-visible { outline: 3px solid var(--hell); outline-offset: 3px; }
+.pp-fakten { display: grid; gap: 14px; padding: 44px var(--rand); background: var(--tinte); color: var(--hell); } .pp-fakten .lead { max-width: 60ch; margin: 0; color: inherit; }
+/* Nur für diese Probe: ältere Kapitel ausgeblendet, das Startbild steht für sich. */
+.pp ~ section:not(.sz-weg), .pp ~ div:not(.flug-anker) { display: none !important; }
+[data-satz="a"] .pp-hinten { z-index: 0; } [data-satz] .pp-hinten .oben, [data-satz] .pp-grund .unten, [data-satz] .pp-druck .unten { display: none; }
+[data-satz="a"] .pp-tiefe { -webkit-mask: linear-gradient(90deg, transparent calc(100% - 900 * var(--u)), #000 calc(100% - 800 * var(--u))); mask: linear-gradient(90deg, transparent calc(100% - 900 * var(--u)), #000 calc(100% - 800 * var(--u))); }
+[data-satz="a"] .pp-titel .pp-werde { top: calc(156 * var(--u)); }
+[data-satz="a"] .pp-titel .pp-ort { left: auto; right: calc(44 * var(--u)); top: calc(800 * var(--u)); font-size: calc(40 * var(--u)); }
+.v.n { fill: #07486e; } .pp-w { font: italic 500 240px "Bodoni Prada", serif; font-variation-settings: "opsz" 30; letter-spacing: -.07em; }
+.pp:is([data-satz="p"], [data-satz="q"], [data-satz="u"], [data-satz="v"]) .pp-hinten { z-index: 0; } .pp:is([data-satz="p"], [data-satz="u"], [data-satz="v"]) .pp-titel .pp-ort { left: auto; right: calc(44 * var(--u)); top: calc(800 * var(--u)); font-size: calc(39 * var(--u)); }
+.pp:is([data-satz="p"], [data-satz="q"], [data-satz="u"], [data-satz="v"]) .pp-tiefe { -webkit-mask: linear-gradient(90deg, transparent calc(100% - 900 * var(--u)), #000 calc(100% - 800 * var(--u))); mask: linear-gradient(90deg, transparent calc(100% - 900 * var(--u)), #000 calc(100% - 800 * var(--u))); }
+[data-satz="p"] .pp-titel .pp-werde { top: calc(156 * var(--u)); } :is([data-satz="q"], [data-satz="u"], [data-satz="v"]) .pp-titel .pp-werde { opacity: 0; }
+/* Haarlinien der feinen Buchstaben etwas kräftiger, damit sie auch auf kleinen Bildschirmen stehen. */
+.v.fein { stroke: #fffaf0; stroke-width: 5px; } .v.fein.t { stroke: #b4cbd0; }
+:is([data-satz="q"], [data-satz="u"], [data-satz="v"]) .pp-hinten { -webkit-mask: none; mask: none; }
+/* Ordnung im ganzen Startbild. Schriftregel: Verbindende Wörter sind elegant (My, Der, auf, an der, de, bewerben), Wörter, auf die es ankommt, sind hart.
+   Vier Größen: 20 Menü und Formular, 28 Zeile und WhatsApp, 60 Ort, darüber nur der Titel. */
+.pp-klein i { font: italic 700 1.16em/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 14; text-transform: none; letter-spacing: -.01em; margin: 0 .04em; }
+[data-satz="q"] .pp-titel .pp-klein { top: calc(110 * var(--u)); } [data-satz="q"] .pp-w { font-size: 229px; }
+[data-satz="q"] .pp-titel .pp-ort { left: auto; right: calc(44 * var(--u)); top: calc(804 * var(--u)); font-size: calc(60 * var(--u)); }
+[data-satz="q"] .wa-text b { font-size: calc(26 * var(--u)); } [data-satz="q"] .pp-link { font-size: max(14px, calc(20 * var(--u))); letter-spacing: .045em; }
+[data-satz="q"] .pp-team { -webkit-mask: linear-gradient(#000 calc(318 * var(--u)), transparent calc(394 * var(--u))), linear-gradient(90deg, #000 calc(100% - 1.3 * var(--v)), transparent); -webkit-mask-composite: source-in; mask: linear-gradient(#000 calc(318 * var(--u)), transparent calc(394 * var(--u))), linear-gradient(90deg, #000 calc(100% - 1.3 * var(--v)), transparent); mask-composite: intersect; }
+.kopf .nav { top: calc(44 * var(--u)); }
+/* Auftritt: Bis das Licht angeht, ist alles nachtblau. „intro“ setzt start.js nur mit JavaScript und ohne reduzierte Bewegung. */
+.pp-auftritt { display: none; pointer-events: none; z-index: 5; -webkit-mask: none; mask: none; } .laeuft .pp-auftritt { display: block; }
+.intro .pp-buehne, .laeuft .pp-buehne { background: #06365c; } .intro .pp-himmel, .intro .pp-licht, .intro .pp-waerme, .intro .pp-team, .intro .pp-tiefe, .intro .pp-ort { opacity: 0; } .intro .kopf .nav a { color: #fffaf0; }
+.intro .pp-hinten, .intro .pp-druck, .intro .pp-grund, .laeuft .pp-hinten, .laeuft .pp-druck, .laeuft .pp-grund { visibility: hidden; }
+.laeuft .pp-team { will-change: transform, opacity; } .pp-buehne::before, .pp-buehne::after { translate: var(--fx, 0) var(--fy, 0); } .laeuft .pp-buehne::before, .laeuft .pp-buehne::after { will-change: translate; }
+/* „an der Playa de Palma“ wächst aus waagerechten Linien, von links nach rechts. --an läuft von 0 bis 1.4. */
+.laeuft .pp-titel .pp-ort { padding: .3em .12em; margin: -.3em -.12em; -webkit-mask: linear-gradient(90deg, #000 calc((var(--an, 0) - .4) * 100%), transparent calc(var(--an, 0) * 100%)), repeating-linear-gradient(#000 0 calc(2 * var(--u)), transparent calc(2 * var(--u)) calc(5 * var(--u))); mask: linear-gradient(90deg, #000 calc((var(--an, 0) - .4) * 100%), transparent calc(var(--an, 0) * 100%)), repeating-linear-gradient(#000 0 calc(2 * var(--u)), transparent calc(2 * var(--u)) calc(5 * var(--u))); -webkit-mask-size: 100% 100%, calc(var(--an, 0) * 100%) 100%; mask-size: 100% 100%, calc(var(--an, 0) * 100%) 100%; mask-repeat: no-repeat; }

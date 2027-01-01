@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   var html = document.documentElement;
-  // Basisordner der Seite (für die 404-Seite), aus der eigenen Skript-Adresse: funktioniert auf Unterseiten und unter /entwurf-8/
+  // Basisordner der Seite (für die 404-Seite), aus der eigenen Skript-Adresse: funktioniert auf Unterseiten und unter /my-mallorca-summer-vorschau/entwurf-8/
   var basis = ((document.currentScript && document.currentScript.src) || '').replace(/js\/seite\.js.*$/, '');
   var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
   var desktop = window.matchMedia('(min-width: 1024px)');

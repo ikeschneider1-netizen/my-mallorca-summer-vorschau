@@ -1,0 +1,35 @@
+/* Fuß mit Kontakt: Der Tag endet am Meer, wie er im Startbild beginnt. Der Schriftzug steht auf dem Horizont, sein „o“ ist die untergehende Sonne.
+   Himmel und Wasser sind zwei Blöcke, ihre Grenze ist der Horizont */
+.fs { --k: min(100vw / 1440, 100vh / 900); --papier: #fffaf0; --gelb: #ffd257; position: relative; z-index: 1; overflow: clip; background: #04243d; color: var(--papier); }
+.fs-buehne { position: relative; display: flex; flex-direction: column; min-height: max(100vh, 560px); }
+.fs i, .fs b, .fs u { font-weight: 400; text-decoration: none; }
+.fs i { font: italic 500 1em/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 18; letter-spacing: -.03em; white-space: nowrap; } .fs b { font: 400 1em/1 Anton, sans-serif; white-space: nowrap; }
+.fs p, .fs h2, .fs ul { margin: 0; padding: 0; font-weight: 400; list-style: none; } .fs a { color: inherit; text-decoration: none; } .fs a:focus-visible { outline: 3px solid var(--gelb); outline-offset: 5px; }
+.fs-himmel { position: relative; z-index: 1; flex: 1; background: linear-gradient(#063455, #0b5a80 52%, #2b86a0 88%, #6fa79f); } .fs-wasser { position: relative; flex: none; height: calc(268 * var(--k)); background: linear-gradient(#0d5a7c, #07395a 46%, #04243d); }
+.fs-himmel > i, .fs-wasser > i, .fs-korn { position: absolute; pointer-events: none; }
+.fs-fl { position: absolute; z-index: 1; left: 50%; bottom: 0; width: calc(1440 * var(--k)); margin-left: calc(-720 * var(--k)); height: 100%; } .fs-himmel .fs-fl { height: calc(632 * var(--k)); }
+.fs-wolken { inset: 0 -3% 0; opacity: .34; background: url(/my-mallorca-summer-vorschau/probe/bilder/ab-wolken.webp) 50% 100% / cover; } .fs-korn { inset: 0; z-index: 2; opacity: .3; background: repeating-linear-gradient(rgb(4 30 50 / .16) 0 1.5px, transparent 1.5px 4px), url(/my-mallorca-summer-vorschau/probe/bilder/dreck-hell.webp) center / cover; }
+/* Mitte der Sonne: --sx */
+.fs { --sx: calc(50% - 125 * var(--k)); --sr: calc(560 * var(--k)); }
+.fs-schein { inset: 0; background: radial-gradient(circle var(--sr) at var(--sx) calc(100% - 40 * var(--k)), rgb(238 170 70 / .56), rgb(240 186 92 / .34) 30%, rgb(255 206 96 / .1) 60%, transparent 82%); }
+.fs-glanz { inset: 0 auto auto; left: calc(var(--sx) - 640 * var(--k)); width: calc(1880 * var(--k)); height: calc(560 * var(--k)); background: url(/my-mallorca-summer-vorschau/probe/bilder/ab-glanz.webp) 0 0 / 100% 100%; -webkit-mask: radial-gradient(ellipse 22% 38% at 34% 0, #000 30%, transparent); mask: radial-gradient(ellipse 22% 38% at 34% 0, #000 30%, transparent); }
+.fs-wasser { overflow: clip; }
+.fs-h { position: absolute; left: calc(44 * var(--k)); top: calc(48 * var(--k)); } .fs-h > * { display: block; } .fs-h i { font-size: calc(84 * var(--k)); } .fs-h b { font-size: calc(146 * var(--k)); line-height: 1.16; margin-top: calc(16 * var(--k)); text-transform: uppercase; color: var(--gelb); }
+.fs-wege { position: absolute; left: calc(790 * var(--k)); top: calc(76 * var(--k)); width: calc(606 * var(--k)); border-top: 1.5px solid rgb(255 250 240 / .4); } .fs-wege li { border-bottom: 1.5px solid rgb(255 250 240 / .4); }
+.fs-wege a { display: flex; align-items: center; justify-content: space-between; gap: .5em; min-height: max(44px, calc(96 * var(--k))); transition: color .2s; } .fs-wege i { font-size: max(18px, calc(35 * var(--k))); } .fs-wege b { font-size: max(16px, calc(34 * var(--k))); line-height: 1.2; letter-spacing: .005em; transition: transform .35s cubic-bezier(.16, 1, .3, 1); }
+@media (hover: hover) { .fs-wege a:hover, .fs-nav a:hover { color: var(--gelb); } .fs-wege a:hover b { transform: translateX(calc(-8 * var(--k))); } }
+.fs-marke { position: absolute; left: calc(44 * var(--k)); bottom: calc(-20.5 * var(--k)); display: flex; align-items: baseline; font-size: calc(141 * var(--k)); line-height: 1; white-space: nowrap; } .fs-marke b { text-transform: uppercase; margin: 0 .1em 0 .12em; } .fs-marke i { font-size: 1.065em; font-variation-settings: "opsz" 28; font-weight: 600; } .fs-marke u { display: inline-block; font: 400 1.12em/1 "Abril Fatface", serif; text-transform: none; color: #ffe07a; }
+.fs-spiegel { bottom: auto; top: calc(-20.5 * var(--k)); transform: scaleY(-1); opacity: .3; -webkit-mask: linear-gradient(transparent 32%, #000 92%); mask: linear-gradient(transparent 32%, #000 92%); }
+.fs-kurz, .fs-recht { font: 500 max(14px, calc(18 * var(--k)))/1.5 "Bricolage Grotesque", sans-serif; } .fs-kurz { position: absolute; left: calc(46 * var(--k)); bottom: calc(36 * var(--k)); width: calc(560 * var(--k)); }
+.fs-nav { position: absolute; right: calc(44 * var(--k)); bottom: calc(68 * var(--k)); } .fs-nav ul { display: flex; gap: calc(30 * var(--k)); } .fs-nav a { display: flex; align-items: center; min-height: 44px; font: 400 max(15px, calc(22 * var(--k)))/1.2 Anton, sans-serif; text-transform: uppercase; letter-spacing: .02em; }
+.fs-recht { position: absolute; right: calc(44 * var(--k)); bottom: calc(36 * var(--k)); white-space: nowrap; } .fs-recht mark { color: inherit; background: none; border-bottom: 1.5px dashed; }
+@media (max-width: 899.98px) {
+  .fs { --k: calc(100vw / 390); --sx: 41.3%; --sr: 250px; } .fs-buehne { min-height: 0; } .fs-fl, .fs-himmel .fs-fl { position: relative; left: 0; width: auto; height: auto; margin: 0; padding: 0 20px; } .fs-himmel { padding-top: 64px; } .fs-wasser { height: auto; padding: 84px 0 34px; }
+  .fs-h, .fs-wege, .fs-nav, .fs-recht, .fs-kurz { position: static; width: auto; } .fs-h i { font-size: 10.6vw; } .fs-h b { font-size: 18.4vw; margin-top: 8px; } .fs .fs-wege { margin-top: 34px; } .fs-wolken { opacity: .2; } .fs-glanz { opacity: .7; height: 300px; } .fs-wege a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 78px; } .fs-wege i { font-size: 22px; } .fs-wege b { font-size: min(26px, 6.7vw); }
+  .fs-himmel .fs-marke { position: relative; left: 0; bottom: auto; margin: 84px 0 -.145em; font-size: 9.2vw; } .fs-himmel .fs-marke::before { content: ""; position: absolute; inset: -8px 0; } .fs .fs-spiegel { left: 20px; top: calc(-84px - .145em); font-size: 9.2vw; }
+  .fs-nav { margin-top: 20px; } .fs-nav ul { flex-wrap: wrap; gap: 0 26px; } .fs-nav a { font-size: 19px; } .fs-kurz, .fs-recht { font-size: 15px; } .fs .fs-recht { margin-top: 14px; white-space: normal; } .fs-copy { display: block; margin-top: 10px; } .fs-kurz br { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fs-wege a, .fs-wege b { transition: none; } }
+/* Vermerk zur Verantwortung für die Inhalte, bewusst klein und ruhig (Ike, 31.12.2026) */
+.fs-inhalt { display: block; opacity: .8; font-size: max(13px, .84em); } .fs-inhalt a { color: inherit; text-underline-offset: .18em; } @media (min-width: 900px) { .fs-recht { text-align: right; } .fs-nav { bottom: calc(112 * var(--k)); } } @media (max-width: 899.98px) { .fs-inhalt { margin-top: 8px; } }
+.fs-logo { display: inline-block; vertical-align: middle; width: auto; height: max(38px, calc(42 * var(--k))); margin: 0 0 .1em .45em; } @media (max-width: 899.98px) { .fs .fs-logo { display: block; margin: 6px 0 0 -5px; } }

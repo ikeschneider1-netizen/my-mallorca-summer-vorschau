@@ -1,0 +1,29 @@
+/* Leben: gehört zu leben.js. Alles hier ruht bei reduzierter Bewegung. */
+.lb-licht { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .fs-wasser .lb-licht { opacity: .9; }
+@media (min-width: 900px) { .sz .fl .lb-wort { display: block; } } .sz .fl .lb-b, .lb-b { position: relative; display: inline-block; white-space: pre; transform-origin: 50% 90%; }
+.sz .fl .lb-g, .lb-g { position: relative; display: inline-block; white-space: nowrap; }
+.lb-spiegel { position: absolute; pointer-events: none; opacity: 0; }
+/* Fotos im „o“ */
+.sz .jo-o .jo-bild { position: absolute; inset: 0; display: block; }   /* Zoom beim Hereinkommen liegt auf dem Rahmen, damit jedes Foto darin gleich groß ist */
+.sz .lb-tief img, .sz .lb-tief .lb-farbe { scale: 1.12; translate: var(--tx, 0) var(--ty, 0); }
+/* Neues Foto: deckt das alte innerhalb der Maske auf */
+.sz .lb-foto .lb-neu { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(100% 0 0); transition: clip-path .46s cubic-bezier(.65, 0, .3, 1); will-change: clip-path; } .sz .lb-foto .lb-neu.auf { clip-path: inset(0); }
+/* Unter der Maus läuft die Farbe mit weichem Rand ins Foto */
+@property --weit { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.sz .lb-foto .lb-farbe { --weit: 0%; position: absolute; z-index: 1; inset: 0; display: block; overflow: hidden; pointer-events: none; -webkit-mask: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--weit) - 45%), transparent var(--weit)); mask: radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--weit) - 45%), transparent var(--weit)); transition: --weit .9s cubic-bezier(.4, 0, .3, 1); } .sz .lb-foto .lb-farbe.an { --weit: 150%; transition: --weit 1.3s cubic-bezier(.3, .1, .25, 1); }
+.sz .lb-foto .lb-farbe img { position: absolute; inset: auto; max-width: none; object-fit: fill; scale: none; translate: none; border-radius: 0; }
+.sz .bo-o .lb-farbe { inset: calc(60 * var(--k)); border-radius: 50%; }
+/* Wörter als Fenster */
+.sa .lb-wink { cursor: default; background: linear-gradient(rgb(10 44 58 / .52), rgb(10 44 58 / .52)), var(--foto) 50% 30% / 112% auto; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: #0a2c3a; transition: -webkit-text-fill-color .5s ease; } .sa .lb-wink.foto { -webkit-text-fill-color: transparent; animation: lb-fahrt 3.2s linear both; } .sa .lb-wink.an { -webkit-text-fill-color: #0a5f85; } @keyframes lb-fahrt { from { background-position: 0 0, 50% 22%; } to { background-position: 0 0, 50% 58%; } }
+.sz .fl .lb-fenster { position: absolute; z-index: 5; left: calc(-120 * var(--k)); top: calc(-170 * var(--k)); width: calc(240 * var(--k)); height: calc(340 * var(--k)); border-radius: 50%; overflow: hidden; border: calc(11 * var(--k)) solid #0a2c3a; box-sizing: border-box; pointer-events: none; clip-path: ellipse(0 0); transition: clip-path .5s cubic-bezier(.23, 1, .32, 1); } .sz .fl .lb-fenster.an { clip-path: ellipse(51% 51%); }
+.sz .fl .lb-fenster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; scale: 1.12; transition: opacity .8s ease-in-out, scale 1.8s cubic-bezier(.23, 1, .32, 1); } .sz .fl .lb-fenster img.an { opacity: 1; scale: 1.02; }
+/* Begleiter */
+.lb-o { position: fixed; z-index: 90; left: -11px; top: -15px; width: 22px; height: 30px; border-radius: 50%; pointer-events: none; opacity: 0; } .lb-o::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2.5px solid #ffd257; box-shadow: 0 0 0 1px rgb(10 44 58 / .28), inset 0 0 0 1px rgb(10 44 58 / .28); transition: scale .35s cubic-bezier(.23, 1, .32, 1), background-color .25s, opacity .25s; }
+.lb-o.weg::before { scale: .2; opacity: 0; } .lb-o.druck::before { scale: .7; background: #ffd257; }
+.menue-offen .lb-o { visibility: hidden; }
+/* Knöpfe: Das Licht wächst dort, wo die Maus ist */
+.los > span { transition: translate .4s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .los:hover::before { clip-path: ellipse(120% 220% at var(--gx, 50%) var(--gy, 50%)); } .los::before { clip-path: ellipse(0 0 at var(--gx, 50%) var(--gy, 50%)); } }
+.sz .mk { transition: letter-spacing .5s; }
+@media (prefers-reduced-motion: reduce) { .lb-licht:not(.steht), .lb-o, .lb-fenster, .lb-spiegel { display: none; } }
+@media (max-width: 899.98px) { .fs-wasser .lb-licht { -webkit-mask: linear-gradient(#000 10%, rgb(0 0 0 / .12) 28%); mask: linear-gradient(#000 10%, rgb(0 0 0 / .12) 28%); } .s-fragen .lb-licht { -webkit-mask: linear-gradient(#000 38%, transparent 44%); mask: linear-gradient(#000 38%, transparent 44%); } .s-los .lb-licht { -webkit-mask: linear-gradient(#000 52%, rgb(0 0 0 / .16) 62%); mask: linear-gradient(#000 52%, rgb(0 0 0 / .16) 62%); } }

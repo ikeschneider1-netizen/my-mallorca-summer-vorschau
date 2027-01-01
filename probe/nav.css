@@ -1,0 +1,145 @@
+/* Navigation, Menü und Knöpfe. Ein Zeichen für alles: das „o“.
+   Hauptweg .los = gefülltes Oval. Nebenweg .ring = dünner Ring, der sich füllt. Menüwort .r = hart rollt in elegant.
+   Die Navigation selbst besteht nur aus Schrift, ohne Kapsel, Linie oder Fläche. Das „o“ trägt im offenen Menü das Foto. */
+:root { --aus: cubic-bezier(.23, 1, .32, 1); }
+.los, .ring, .r > i { --gelb: #ffd257; --tinte: #0a2c3a; }
+.los, .ring, .menue-knopf, .menue a, .kopf a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* ---- Hauptknopf ---- */
+.los { --g: #ffd257; --t: #0a2c3a; --fuell: #fffaf0; --fuell-text: #0a2c3a; position: relative; isolation: isolate; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: .5em; width: 16.2em; height: 3.7em; border-radius: 50%; background: var(--g); color: var(--t); font: 400 max(17px, calc(24 * var(--u)))/1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .03em; text-decoration: none; white-space: nowrap; user-select: none; transition: color .22s ease, transform .16s var(--aus); }
+.los::before { content: ""; position: absolute; z-index: -1; inset: -1.5px; border-radius: 50%; background: var(--fuell); clip-path: ellipse(0 0 at 50% 50%); transition: clip-path .45s var(--aus); }
+.los i { font: italic 700 1.14em/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 18; text-transform: none; letter-spacing: -.02em; } .los svg { width: 1.25em; height: 1.25em; flex: none; }
+/* Füllung (--fuell) liegt 1,5 px über den Rand hinaus, damit die Grundfarbe nie als Saum durchscheint. Gelb wird Creme, Dunkel wird Meerblau */
+.los.dunkel { --g: #0a2c3a; --t: #ffd257; --fuell: #07557f; --fuell-text: #fffaf0; }
+.los:active { transform: scale(.97); color: var(--fuell-text); } .los:active::before { clip-path: ellipse(51% 51% at 50% 50%); }
+.los:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; } .pp .los:focus-visible, .s-los .los:focus-visible { outline-color: #fffaf0; } .dunkel.los:focus-visible { outline-color: #0a2c3a; }
+@media (hover: hover) and (pointer: fine) { .los:hover { color: var(--fuell-text); } .los:hover::before { clip-path: ellipse(51% 51% at 50% 50%); } }
+
+/* ---- Nebenweg ---- */
+.ring { display: inline-flex; align-items: center; gap: .55em; min-height: 44px; color: inherit; font: 400 max(16px, calc(21 * var(--u)))/1.1 Anton, sans-serif; text-transform: uppercase; letter-spacing: .04em; text-decoration: none; white-space: nowrap; }
+.ring::before { content: ""; flex: none; width: .74em; height: 1.04em; border-radius: 50%; border: 2px solid; box-sizing: border-box; transition: background-color .25s ease, border-color .25s ease, transform .35s var(--aus); }
+.ring:active::before { background: var(--gelb); border-color: var(--gelb); transform: scale(1.25); } .ring:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .ring:hover::before { background: var(--gelb); border-color: var(--gelb); transform: scale(1.25); } .menue .ring:hover::before { background: var(--tinte); border-color: var(--tinte); } }
+.sz .fl .los *, .sz .fl .ring * { position: static; } .sz .los b { font-size: 1em; }
+
+/* ---- Menüwort: hart rollt in elegant, keine Linie. Den Platz bestimmt allein das harte Wort, das kursive steht mittig darüber. So bleibt der Abstand immer gleich und nichts springt ---- */
+.r { position: relative; display: inline-block; line-height: 1.3; clip-path: inset(-.08em -.6em); } .r > * { display: block; transition: translate .22s cubic-bezier(.3, .7, .2, 1); } .r > b { font-weight: 400; } .r > b > i { margin-right: .22em; }
+.r > i { position: absolute; left: 50%; top: 50%; white-space: nowrap; translate: -50% 90%; }
+.kopf .r > i, .duo-b .r > i { font: italic 700 1.14em/1.1 "Bodoni Prada", serif; font-variation-settings: "opsz" 14; text-transform: none; letter-spacing: -.01em; margin: 0; }
+.kopf .nav { right: calc(44 * var(--u) + var(--v)); } .bw { --v: 0px; } .kopf .nav ul { gap: calc(37 * var(--u)); } .kopf .nav a { background: none; font-size: max(16px, calc(21 * var(--u))); min-height: 44px; display: flex; align-items: center; margin: 0; transition: color .2s ease; } .kopf .nav li:last-child a { margin-right: -.045em; }   /* letzter Buchstabe bündig, ohne die Sperrung dahinter */
+.kopf .nav a:focus-visible .r > b, .menue-knopf:focus-visible .mk-m > b, .duo-b:focus-visible .r > b { translate: 0 -125%; } .kopf .nav a:focus-visible .r > i, .menue-knopf:focus-visible .mk-m > i, .duo-b:focus-visible .r > i { translate: -50% -50%; }
+.kopf .nav a:active .r, .js .menue-knopf:active .mk, .duo-b:active .r { opacity: .62; }
+@media (hover: hover) and (pointer: fine) { .kopf .nav a:hover { background: none; --linie: 0%; } .kopf .nav a:hover .r > b, .menue-knopf:hover .mk-m > b, .duo-b:hover .r > b { translate: 0 -125%; } .kopf .nav a:hover .r > i, .menue-knopf:hover .mk-m > i, .duo-b:hover .r > i { translate: -50% -50%; } }
+
+@media (min-width: 900px) { .js .kopf .nav { display: block; width: auto; } .kopf .nav ul { margin-left: 0; flex-wrap: nowrap; } }   /* die volle Zeile schon ab 900 px, wie das übrige Layout */
+/* hohe und fast quadratische Fenster: Das Sonnenlicht reicht nicht bis zur Kopfzeile, darum helle Schrift auf ruhigem Blau */
+@media (min-width: 900px) and (max-aspect-ratio: 6/5) { .kopf .nav a { color: #fffaf0; } .menue-offen .kopf .nav a { color: #0a2c3a; } .pp-satz::before { content: ""; position: absolute; z-index: 0; left: -100vw; right: calc(-1 * var(--v)); top: calc(900 * var(--u) - 100vh); height: calc(150 * var(--u)); background: linear-gradient(rgb(4 52 86 / .92), rgb(4 52 86 / .8) 48%, transparent); pointer-events: none; } }
+
+/* ---- „Menü“ beim Zurückscrollen, freistehend. nav.js entscheidet über .da (sichtbar) und .t-hell (Untergrund dunkel, Schrift hell) ---- */
+:root { --nr: calc(44 * var(--u)); --ny: calc(44 * var(--u)); --nf: max(18px, calc(21 * var(--u))); --blau: #04182d; } body.bw { --nr: calc(50vw - 676 * var(--k)); }
+.js .menue-knopf { position: fixed; z-index: 60; top: calc(var(--ny) - 22px); right: calc(var(--nr) - 14px); width: auto; height: 44px; min-width: 44px; min-height: 0; padding: 0 14px; border: 0; background: none; rotate: none; translate: none; display: grid; place-items: center end; cursor: pointer; color: var(--blau); font: 400 var(--nf)/1.3 Anton, sans-serif; letter-spacing: .045em; text-transform: uppercase; transition: color .14s ease .1s, opacity .18s ease, translate .22s var(--aus), visibility 0s; }
+.js .menue-knopf::before { content: none; } .js .menue-knopf::after { content: "Menü"; all: unset; } .js .menue-knopf[aria-expanded="true"]::after { content: "Schließen"; } .js .menue-knopf.neu::after { content: none; }
+.js .menue-knopf > .mk { display: grid; justify-items: end; margin-right: -.045em; clip-path: inset(-.1em -.7em -.1em -7em); } .menue-knopf .mk > * { grid-area: 1 / 1; } .menue-knopf .mk-m { transition: translate .24s cubic-bezier(.3, .7, .2, 1); } .menue-knopf > .sr { display: block; }
+/* „Schließen“ steht in der Kursiven: gleiche rechte Kante, und das ß bleibt ein ß */
+.menue-knopf .mk-z { position: absolute; right: 14px; font: italic 700 1.3em/1.1 "Bodoni Prada", serif; font-variation-settings: "opsz" 14; letter-spacing: -.01em; text-transform: none; white-space: nowrap; opacity: 0; translate: 0 90%; transition: translate .24s cubic-bezier(.3, .7, .2, 1), opacity .12s; }
+.js .menue-knopf[aria-expanded="true"] { width: 7.6em; color: #0a2c3a; transition-delay: 0s; } .menue-knopf[aria-expanded="true"] .mk-m { translate: 0 -130%; } .menue-knopf[aria-expanded="true"] .mk-z { opacity: 1; translate: 0 0; }
+@media (hover: hover) and (pointer: fine) { .js .menue-knopf[aria-expanded="true"]:hover { color: #07486e; } }
+.js .menue-knopf.neu:not(.da):not([aria-expanded="true"]):not(:focus-visible) { opacity: 0; translate: 0 -8px; pointer-events: none; } .js .menue-knopf.neu.oben:not([aria-expanded="true"]) { visibility: hidden; }
+.t-hell .menue-knopf:not([aria-expanded="true"]) { color: #fffaf0; }
+.js .menue-knopf:focus-visible { outline: 2.5px solid currentColor; outline-offset: -1px; border-radius: 26px; }
+
+/* Ruhiger Grund hinter „Menü“: Die Seite taucht oben weich in die Farbe ihres Kapitels ein. So bleibt das Wort überall erreichbar und liegt nie auf Schrift. Keine Kante, fängt keine Klicks */
+.schleier { position: fixed; z-index: 57; inset: 0 0 auto; height: calc(var(--ny) + 58px); pointer-events: none; opacity: 0; transition: opacity .2s ease; } .schleier::before, .schleier::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(5 50 82), rgb(5 50 82 / .97) 58%, rgb(5 50 82 / .72) 74%, rgb(5 50 82 / .26) 90%, transparent); transition: opacity .2s ease; }
+.schleier::after { opacity: 0; background: linear-gradient(rgb(var(--sg, 255 210 87)), rgb(var(--sg, 255 210 87) / .97) 58%, rgb(var(--sg, 255 210 87) / .72) 74%, rgb(var(--sg, 255 210 87) / .26) 90%, transparent); }
+.schleier.da { opacity: 1; } .schleier.gelb::before { opacity: 0; } .schleier.gelb::after { opacity: 1; } .menue-offen .schleier { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .schleier, .schleier::before, .schleier::after { transition: none; } }
+
+.duo-b { display: none; } .js .duo-b { display: inline-flex; position: fixed; z-index: 59; opacity: 0; visibility: hidden; } .js .duo-b.da { opacity: 1; visibility: visible; translate: 0 0; } .menue-offen .duo-b { visibility: hidden !important; opacity: 0 !important; }
+.auf-hell .duo-b { --g: #0a2c3a; --t: #ffd257; }
+/* Computer: „Bewerben“ steht ebenso frei neben „Menü“, gleiche Grundlinie, 28 px Abstand */
+@media (min-width: 900px) {
+  .js .duo-b.los { top: calc(var(--ny) - 22px); right: calc(var(--nr) + 2.27 * var(--nf) + 28px - 8px); width: auto; height: 44px; padding: 0 8px; gap: .42em; border-radius: 26px; background: none; color: var(--blau); font: 400 var(--nf)/1.3 Anton, sans-serif; letter-spacing: .045em; translate: 0 -8px; transition: color .2s ease, opacity .18s ease, translate .22s var(--aus), visibility 0s .18s; } .js .duo-b.los.da { translate: 0 0; transition-delay: 0s; }
+  .duo-b.los::before { content: none; } .duo-b.los:active { transform: none; } .duo-b .r { margin-right: -.045em; translate: none !important; } .duo-b svg { width: 1.16em; height: 1.16em; translate: 0 -.02em; }
+  .duo-b .r > i { left: -.06em; font-size: 1.06em; translate: 0 90%; } .duo-b:focus-visible .r > i { translate: 0 -50%; } @media (hover: hover) and (pointer: fine) { .duo-b:hover .r > i { translate: 0 -50%; } }   /* Symbol und kursives Wort berühren sich nicht: es wächst nach rechts in den freien Abstand */
+  .t-hell .duo-b.los { color: #ffd257; } .js .duo-b.los:focus-visible { outline: 2.5px solid currentColor; outline-offset: -1px; }
+}
+
+/* ---- Offenes Menü: Die gelbe Fläche entfaltet sich aus dem Wort, die Zeilen setzen kurz danach ein. Nach einer halben Sekunde steht alles ---- */
+.menue-offen { overflow: hidden; scrollbar-gutter: stable; background: #f4c44f; }   /* auch der Platz des Scrollbalkens wird gelb */
+.menue { --zf: min(14.4vh, 11vw); --ex: calc(100% - var(--nr) - 1.1 * var(--nf)); --ey: var(--ny); position: fixed; inset: 0; z-index: 55; box-sizing: border-box; width: auto; max-height: none; padding: 0; overflow: hidden auto; overscroll-behavior: contain; pointer-events: auto; background: #f4c44f; color: #0a2c3a; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; clip-path: ellipse(0 0 at var(--ex) var(--ey)); transition: clip-path .24s cubic-bezier(.4, 0, .5, 1); } .menue[hidden] { display: none; }
+.menue.auf { clip-path: ellipse(150vw 150vh at var(--ex) var(--ey)); transition: clip-path .44s cubic-bezier(.45, .05, .25, 1); }
+.menue::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .22; background: url(/my-mallorca-summer-vorschau/probe/bilder/dreck-hell.webp) center / cover; }
+.menue nav { position: static; display: block; margin: 0; padding: calc(.1 * var(--zf)) 48px calc(.1 * var(--zf)) var(--nr); overflow: clip; } .menue .menue-liste { list-style: none; margin: 0; padding: 0; display: block; }
+.menue .menue-liste li { margin: 0; } .menue .menue-liste a { position: relative; display: block; min-height: 0; width: fit-content; padding: 0; margin: 0; background: none; rotate: none; filter: none; clip-path: none; color: inherit; font: 400 var(--zf)/1.13 Anton, sans-serif; letter-spacing: 0; text-transform: uppercase; text-shadow: none; text-decoration: none; transition: opacity .2s ease; } .menue .menue-liste a::before, .menue .menue-liste a::after { content: none; }
+.menue .r { display: block; line-height: 1.13; clip-path: inset(-.1em -.6em -.17em); } .menue .r > * { transition-duration: .26s; } .menue .r > b > i { font: italic 500 1.02em/1 "Bodoni Prada", serif; font-variation-settings: "opsz" 30; letter-spacing: -.05em; text-transform: none; margin-right: -.04em; }
+.menue .r > i { left: 0; top: 0; font: italic 500 1.08em/1.05 "Bodoni Prada", serif; font-variation-settings: "opsz" 30; letter-spacing: -.05em; text-transform: none; translate: 0 125%; }
+.menue a[aria-current] .r > b, .menue a:focus-visible .r > b { translate: 0 -125%; } .menue a[aria-current] .r > i, .menue a:focus-visible .r > i { translate: 0 0; } .menue a[aria-current] .r > i { color: #07486e; }
+/* Das angesteuerte Wort führt, die übrigen treten zurück. So bleibt es auch neben dem aktuellen Kapitel eindeutig */
+.menue-liste:has(a:focus-visible) a:not(:focus-visible):not(:hover) { opacity: .62; }
+@media (hover: hover) and (pointer: fine) { .menue .menue-liste a:hover .r > b { translate: 0 -125%; } .menue .menue-liste a:hover .r > i { translate: 0 0; } .menue-liste:has(a:hover) a:not(:hover):not(:focus-visible) { opacity: .62; } }
+.menue .menue-liste a:active { opacity: .7 !important; }
+/* Foto im „o“: genau so hoch wie die Wortliste, von der Oberkante der ersten bis zur Grundlinie der letzten Zeile. Kein Rand */
+.menue-bild { position: relative; z-index: 1; justify-self: center; height: calc(5.38 * var(--zf)); max-width: 100%; aspect-ratio: .67; border-radius: 50%; overflow: hidden; translate: 0 calc(.005 * var(--zf)); } .menue-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.menue-bild .f-kontakt { scale: 1.36; transform-origin: 50% 58%; } .menue-bild .f-vorteile { scale: 1.16; transform-origin: 46% 26%; }   /* näher an die Gesichter */
+@property --auf { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.menue-bild .mb-neu { --auf: 0%; -webkit-mask: linear-gradient(var(--weg, to top), #000 calc(var(--auf) - 16%), transparent var(--auf)); mask: linear-gradient(var(--weg, to top), #000 calc(var(--auf) - 16%), transparent var(--auf)); transition: --auf .32s cubic-bezier(.4, .1, .2, 1); } .menue-bild .mb-neu.auf { --auf: 116%; }
+.menue-ab { position: relative; z-index: 1; align-self: end; margin: 0 var(--nr) calc(50vh - 2.69 * var(--zf) - 13px) 24px; display: flex; flex-direction: column; gap: 10px; align-items: center; } .menue-ab .los { font-size: max(17px, calc(21 * var(--u))); }
+.menue .menue-liste li, .menue-bild, .menue-ab { opacity: 0; transform: translateY(16px); } .menue.auf .menue-liste li, .menue.auf .menue-bild, .menue.auf .menue-ab { opacity: 1; transform: none; transition: opacity .2s ease calc(.09s + var(--n, 0) * .035s), transform .3s var(--aus) calc(.09s + var(--n, 0) * .035s); } .menue.zu .menue-liste li, .menue.zu .menue-bild, .menue.zu .menue-ab { opacity: 1; transform: none; }
+.menue-liste li:nth-child(2) { --n: 1; } .menue-liste li:nth-child(3) { --n: 2; } .menue-liste li:nth-child(4) { --n: 3; } .menue-liste li:nth-child(5) { --n: 4; } .menue-bild { --n: 1; } .menue-ab { --n: 3; }
+.menue-ab a:focus-visible { outline: 3px solid #0a2c3a; outline-offset: 4px; }
+
+/* ---- Startbild am Computer ---- */
+.pp-los { top: calc(776 * var(--u)); display: flex; align-items: center; gap: calc(30 * var(--u)); } .pp-los .ring { font-size: max(15px, calc(20 * var(--u))); }
+
+/* ---- In den Kapiteln ---- */
+.s-geld .ge-los { left: calc(470 * var(--k)); bottom: calc(14 * var(--k)); font-size: max(16px, calc(23 * var(--k))); height: 3.2em; }
+.s-ablauf .ab-los { left: calc(850 * var(--k)); bottom: calc(40 * var(--k)); }
+.bo-t .ring { margin-top: .1em; } .lo-t .ring { margin-top: .35em; }
+.fq-wa b { border: 0; padding: .16em 0; gap: .42em; } .fq-wa svg { box-sizing: border-box; width: 1.24em; height: 1.66em; padding: .16em; border: 2px solid rgb(255 250 240 / .8); border-radius: 50%; transition: border-color .25s ease, background-color .25s ease, color .25s ease; } .fq-wa:active svg { background: #ffd257; border-color: #ffd257; color: #0c6b3a; }
+@media (hover: hover) and (pointer: fine) { .fq-wa:hover svg { background: #ffd257; border-color: #ffd257; color: #0c6b3a; } }
+.lo-m { display: none; }
+
+@media (max-width: 899.98px) {
+  .los { width: 100%; height: 74px; font-size: 21px; } .ring { font-size: 19px; }
+  :root { --nr: 17px; --ny: calc(env(safe-area-inset-top) + 37px); --nf: 19px; } body.bw { --nr: 17px; } .kopf .r > i { font-size: 1.2em; }
+  .js .duo-b { top: auto; bottom: calc(14px + env(safe-area-inset-bottom)); translate: 0 90px; box-shadow: 0 6px 22px rgb(3 24 42 / .34); overflow: visible; transition: translate .3s var(--aus), opacity .2s ease, visibility 0s .3s, color .22s ease, background-color .25s ease; } .js .duo-b.da { transition-delay: 0s; } .duo-b svg, .duo-b .r > i { display: none; } .duo-b .r { clip-path: none; } .duo-b .r > b { translate: none !important; font-size: 1em; }
+  .js .duo-b.unten-hell { --g: #0a2c3a; --t: #ffd257; } .auf-hell .duo-b:not(.unten-hell) { --g: #ffd257; --t: #0a2c3a; }
+  /* Handy: Liste in der freien Höhe, WhatsApp unten. Ist das Gerät zu flach, rollt das Menü in sich */
+  .menue { --zf: min(78px, 11.6svh, 20.4vw); grid-template: calc(env(safe-area-inset-top) + 66px) minmax(min-content, 1fr) auto / minmax(0, 1fr); justify-items: start; height: 100%; padding: 0 max(17px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(17px, env(safe-area-inset-left)); touch-action: pan-y; } .menue nav { padding: 0 24px 0 17px; margin-left: -17px; } .menue .menue-liste a { line-height: 1.17; min-height: 44px; } .menue .r { line-height: 1.17; }
+  /* Kopf des Menüs steht fest, die Einträge rollen darunter weich weg */
+  .menue::before { content: ""; position: sticky; z-index: 3; top: 0; height: 100%; grid-column: 1 / -1; justify-self: stretch; margin: 0 -17px; pointer-events: none; background: linear-gradient(#f4c44f 84%, transparent); }
+  .menue-offen .kopf .logo { visibility: hidden; }   /* „Schließen“ steht allein, auch in der Tab-Folge */
+  .menue-bild { display: none; } .menue-ab { justify-self: stretch; margin: 18px 0 0; gap: 4px; align-items: stretch; } .menue-ab .los { font-size: 21px; height: 74px; } .menue-ab .ring { align-self: center; }
+  @media (orientation: landscape) and (max-height: 500px) { .menue { --zf: min(56px, 13.6svh); grid-template: calc(env(safe-area-inset-top) + 14px) minmax(min-content, 1fr) / auto minmax(0, 1fr); } .menue-ab { justify-self: end; width: min(340px, 100%); margin: 0; } }   /* quer: Liste links, WhatsApp rechts unten */
+  .s-geld .ge-los { margin-top: 30px; height: 74px; font-size: 21px; } .sz .ab-los.los { margin-top: 10px; } .lo-m.los { display: inline-flex; margin: 26px 0 6px; } .bo-t .ring { margin-top: 12px; } .lo-t .ring { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .menue, .menue.auf { clip-path: none; transition: none; } .menue .menue-liste li, .menue-bild, .menue-ab { opacity: 1; transform: none; } .los, .los::before, .ring::before, .r > *, .menue .r > *, .js .duo-b.duo-b.los, .js .menue-knopf.menue-knopf, .menue-knopf .mk > *, .menue .menue-liste a { transition: none; } .menue-bild .mb-neu { -webkit-mask: none; mask: none; transition: none; } .js .menue-knopf.neu:not(.da), .js .duo-b.duo-b.los { translate: none !important; } }
+@media (max-width: 385px) { .menue-knopf .mk-z { font-size: 1.05em; } } @media (max-width: 345px) { .menue-knopf .mk-z { font-size: 1em; } }   /* schmal: Abstand zum Logo */
+/* Alte Vorgaben aus css/seite.css aufheben */
+.js .menue-knopf.neu:not(.zeigen) { translate: 0 0; } .js .menue-knopf.neu.versteckt.versteckt { transform: none; } .js .menue-knopf.neu.da.da { opacity: 1; visibility: visible; pointer-events: auto; transform: none; } .js .menue-knopf.neu:not(.oben) { visibility: visible; } .js .menue-knopf.neu:focus-visible:not(.oben) { opacity: 1; transform: none; pointer-events: auto; }
+html .menue.menue, html:has(.menue-knopf:not(.zeigen)) .menue.menue { top: 0; right: 0; max-height: none; }
+.menue .menue-liste.menue-liste.menue-liste li, .menue .menue-liste.menue-liste.menue-liste a { rotate: none; translate: none; filter: none; text-shadow: none; animation: none; justify-self: start; margin: 0; box-shadow: none; } .menue .menue-liste.menue-liste a { transform: none; }
+@media (max-width: 899.98px) { .js .duo-b.los { left: 50%; right: auto; width: 232px; height: 60px; margin-left: -116px; font-size: 20px; } }
+.kopf .logo { transition: color .2s ease; } .menue-offen .kopf .logo { color: #0a2c3a; } .menue-offen .kopf .lg-g b { color: #07486e; }
+@media (max-width: 899.98px) { html:not(.js) .kopf .nav { left: 17px; right: auto; top: 13px; width: max-content; } html:not(.js) .kopf .nav ul { gap: 16px; } html:not(.js) .kopf .nav a { color: #fffaf0; min-height: 24px; font-size: 14px; } }
+.s-geld .ge-ohne { left: calc(860 * var(--k)); bottom: calc(33 * var(--k)); width: max-content; font-size: max(15px, calc(21 * var(--k))); }
+@media (max-width: 899.98px) { .s-geld .ge-ohne { margin: 12px 0 0 !important; width: 100%; text-align: center; font-size: 16px; } }
+
+/* ---- Tastatur: eine Form für alle, ein feiner runder Ring statt eckiger Kästen. Erscheint nur bei Bedienung mit Tasten ---- */
+.kopf .logo:focus-visible, .kopf .nav a:focus-visible, .ring:focus-visible, .pp a.ring:focus-visible, .fs .fs-nav a:focus-visible, .fs a:focus-visible, .fq-wa:focus-visible, .fq-liste summary:focus-visible, .menue .ring:focus-visible, .menue .menue-liste a:focus-visible, .bw-neu .mehr summary:focus-visible, .bw-neu a:not(.los):focus-visible, .foto-anders:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; border-radius: 26px; }
+.kopf .logo:focus-visible, .ring:focus-visible, .bw-neu .mehr summary:focus-visible { outline-offset: 8px; } .kopf .nav a:focus-visible { outline-offset: 7px; border-radius: 30px; } .fq-wa:focus-visible { outline-offset: 10px; } .fq-liste summary:focus-visible { outline-color: #ffd257; outline-offset: 9px; border-radius: 28px; } .fs .fs-wege a:focus-visible { color: #ffd257; outline-color: #ffd257; outline-offset: 12px; border-radius: 34px; } .fs .fs-nav a:focus-visible { outline-offset: 9px; }
+/* Im großen Menü zeigt ein kleines „o“ vor dem Wort den Platz an, ein Rahmen würde die Buchstaben schneiden */
+.menue .menue-liste a:focus-visible { position: relative; outline: 3px solid transparent; } .menue .menue-liste a:focus-visible::before { content: ""; display: block !important; z-index: 2; position: absolute; left: calc(-7px - .5 * var(--nr)); right: auto; top: 50%; width: 14px; height: 20px; margin: -10px 0 0 -7px; border-radius: 50%; background: #07486e; clip-path: none; filter: none; transform: none; opacity: 1; }
+@media (max-width: 899.98px) { .menue .menue-liste a:focus-visible::before { width: 9px; height: 13px; left: -9px; margin: -6px 0 0 -4px; } }
+.ring:focus-visible::before { background: var(--gelb); border-color: var(--gelb); } .menue .ring:focus-visible::before { background: var(--tinte); border-color: var(--tinte); }
+.los:focus-visible { outline-width: 2.5px; outline-offset: 5px; }
+/* Offenes Menü: Die obere Navigation tritt ab, sonst liegt „Schließen“ auf „Kontakt“ */
+.menue-offen .kopf .nav { visibility: hidden; }
+/* Startbild: Unter dem Nebenweg bleibt das Wasser dunkel, auch wenn das Licht der Maus darüberzieht */
+.pp .los { z-index: 2; } .pp .ring { position: relative; isolation: isolate; } .pp .ring::after { content: ""; position: absolute; z-index: -1; inset: -16px -34px; border-radius: 50%; background: radial-gradient(closest-side, rgb(4 60 97 / .94), rgb(4 60 97 / .86) 62%, transparent); pointer-events: none; }
+/* Auf hellem oder unruhigem Nachtlicht liegt hinter „Bewerben“ und „Menü“ ein weicher dunkler Grund ohne sichtbare Kante */
+@media (min-width: 900px) { .js .t-hell .duo-b.los::after { content: ""; position: absolute; z-index: -1; inset: -58px -150px -52px -110px; border-radius: 50%; background: radial-gradient(closest-side, rgb(4 34 58 / .6), rgb(4 34 58 / .5) 42%, rgb(4 34 58 / .17) 74%, transparent); pointer-events: none; } }
+@media (min-width: 900px) and (min-aspect-ratio: 6/5) { .kopf:not(.t-hell) .nav a { color: #061f2b; } .bw .kopf.kopf .nav a { color: #fffaf0; } .menue-offen .kopf .nav a { color: #0a2c3a; } }
+/* Mindestens 44 px zum Treffen, ohne dass sich etwas sichtbar verschiebt */
+.skip { min-height: 44px; box-sizing: border-box; }
+.fs a[href$="#faq"], .fs a[href$="#fragen"] { min-width: 44px; } .bw-form a { position: relative; } .bw-form label a::after { content: ""; position: absolute; inset: -11px -4px; }

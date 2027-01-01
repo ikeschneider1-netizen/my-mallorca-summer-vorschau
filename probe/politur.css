@@ -1,0 +1,89 @@
+/* Politur: Feinschliff über die ganze Seite. Lädt zuletzt */
+/* Wo: „Playa“ und „Palma“ bilden einen Block, beide links auf der Kante des Fließtexts. Nichts stößt mehr an den Ring */
+@media (min-width: 900px) {
+  .sz .wo-1 { left: calc(996 * var(--k)); right: auto; top: calc(44 * var(--k)); } .sz .wo-2 { top: calc(214 * var(--k)); } .sz .wo-3 { font-size: calc(157 * var(--k)) !important; left: calc(996 * var(--k)); right: auto; top: calc(322 * var(--k)); } .sz .wo-4 { top: calc(536 * var(--k)); } .sz .wo-5 { top: calc(690 * var(--k)); }
+  .wo-o { left: calc(548 * var(--k)); }
+  /* Helle Schrift vor dem Lichtschein braucht Grund */
+  .s-bonus { background-image: linear-gradient(transparent 56%, rgb(3 44 78 / .74) 80%), radial-gradient(ellipse 74% 46% at 30% 14%, rgb(5 58 92 / .78), rgb(5 58 92 / .5) 55%, transparent), linear-gradient(rgb(6 66 102 / .34), rgb(6 66 102 / .34)), url(/my-mallorca-summer-vorschau/probe/bilder/sz-tag.webp); } .sz .bo-1 { color: var(--papier); }
+  .s-wann .fl::before { content: ""; position: absolute; z-index: -2; left: calc(-300 * var(--k)); top: calc(-120 * var(--k)); width: calc(1860 * var(--k)); height: calc(860 * var(--k)); background: radial-gradient(closest-side, rgb(5 52 84 / .74), rgb(5 52 84 / .5) 55%, transparent); }
+}
+/* Browserflächen in den Farben der Seite */
+html { scrollbar-color: #ffd257 #06365c; accent-color: #07486e; } ::-webkit-scrollbar { width: 12px; } ::-webkit-scrollbar-track { background: #06365c; } ::-webkit-scrollbar-thumb { background: #ffd257; border: 3px solid #06365c; border-radius: 8px; } ::-webkit-scrollbar-thumb:hover { background: #fffaf0; }
+::selection { background: #ffd257; color: #0a2c3a; } [data-ton="tinte"] ::selection { background: #07486e; color: #fffaf0; }
+.sz, .fs, .kopf { -webkit-font-smoothing: antialiased; }
+/* Zahlen gleich breit, Trennungen sauber */
+.fs-wege b, .lo-4 { font-variant-numeric: lining-nums; } .sz .tx, .fs-kurz { hanging-punctuation: first last; }
+/* Handy: Die Kapitel gehen weich ineinander über, statt mit einer Kante anzustoßen. Reines Wischen, nichts hält fest */
+@media (max-width: 899.98px) {
+  .sz-weg { --naht: 104px; }
+  .sz-weg .sz { padding-bottom: calc(44px + var(--naht)); }
+  .sz-weg .sz ~ .sz { margin-top: calc(-1 * var(--naht)); padding-top: calc(30px + var(--naht)); -webkit-mask: linear-gradient(transparent, rgb(0 0 0 / .16) 26px, rgb(0 0 0 / .5) 52px, rgb(0 0 0 / .84) 78px, #000 var(--naht)); mask: linear-gradient(transparent, rgb(0 0 0 / .16) 26px, rgb(0 0 0 / .5) 52px, rgb(0 0 0 / .84) 78px, #000 var(--naht)); }
+  .sz-weg .s-nacht.s-nacht { padding-top: 366px; } .sz-weg .s-allein.s-allein, .sz-weg .s-haus.s-haus { padding-top: 0; }
+  .fs .fs-himmel { padding-top: 138px; }   .fs { margin-top: -104px; z-index: 2; -webkit-mask: linear-gradient(transparent, rgb(0 0 0 / .5) 52px, #000 104px); mask: linear-gradient(transparent, rgb(0 0 0 / .5) 52px, #000 104px); }
+  /* Kleine Schrift vor Licht und Glitzerwasser: ein ruhiger Schatten im Meerblau dahinter */
+  .sz .bo-1 { color: var(--papier); } .s-job .fl, .s-bonus .fl, .s-wann .fl, .s-los .fl { isolation: isolate; } .s-job .fl::before, .s-bonus .fl::before, .s-wann .fl::before, .s-los .fl::before { content: ""; position: absolute !important; z-index: -1; left: 0; right: 0; top: 60px; bottom: 0; pointer-events: none; background: linear-gradient(transparent, rgb(5 52 84 / .56) 18%, rgb(5 48 80 / .66) 60%, rgb(5 44 74 / .5) 84%, transparent); } .s-job .fl::before { top: 48%; }
+  .sz-weg, .sz-weg .sz { overflow-x: clip; }
+}
+/* Schluss und Fuß teilen sich dasselbe Wasser: keine Kante dazwischen */
+@media (min-width: 900px) {
+  .s-los::after { content: ""; position: absolute; z-index: 0; inset: auto 0 0; height: 26vh; background: linear-gradient(transparent, #04304f); pointer-events: none; } .s-los .fl { z-index: 1; }
+  .fs::before { content: ""; position: absolute; z-index: 3; inset: -1px 0 auto; height: 46vh; opacity: var(--saum, 0); background: linear-gradient(#04304f, rgb(4 48 79 / .84) 25%, rgb(4 48 79 / .5) 50%, rgb(4 48 79 / .16) 75%, transparent); pointer-events: none; }
+}
+/* Ohne Skript am Handy: Die Navigation bleibt innerhalb der Breite */
+@media (max-width: 899.98px) { html:not(.js) .kopf { max-width: 100vw; overflow-x: clip; } html:not(.js) .kopf .nav { width: auto; max-width: calc(100vw - 34px); } html:not(.js) body { overflow-x: clip; } }
+@media (min-width: 900px) { .s-allein .al-foto { margin-top: -3px; } }
+@media (min-width: 900px) { .sa .ze { overflow-clip-margin: calc(12 * var(--k)); } }   /* Unterlängen nicht anschneiden */
+/* Fragen: Überschrift und Liste etwas tiefer, damit „Bewerben“ und „Menü“ beim Hochscrollen nicht auf dem Wort liegen */
+@media (min-width: 900px) { .fq-1 { top: calc(94 * var(--k)); } .fq-2 { top: calc(56 * var(--k)); } .fq-3 { top: calc(216 * var(--k)); } .fq-liste { top: calc(300 * var(--k)); } }
+/* Streifen oben frei für „Bewerben“ und „Menü“ (nav.css): Schrift rechts oben beginnt erst bei 72 * --k */
+@media (min-width: 900px) {
+  .sz .sa { top: calc(55 * var(--k)) !important; }
+  .sz .wo-1 { top: calc(62 * var(--k)); } .sz .wo-2 { top: calc(228 * var(--k)); } .sz .wo-3 { top: calc(332 * var(--k)); } .sz .wo-4 { top: calc(542 * var(--k)); }
+  .or-1 { top: calc(62 * var(--k)); } .or-2 { top: calc(136 * var(--k)); }
+  .sz .ab-liste { top: calc(68 * var(--k)); }
+  .ge-1 { right: calc(158 * var(--k)) !important; }
+  .fq-1 { top: calc(107 * var(--k)); } .fq-2 { top: calc(69 * var(--k)); } .fq-3 { top: calc(225 * var(--k)); }
+}
+
+[hidden] { display: none !important; }
+/* Fragen: Der hellste Reflex bleibt unter dem Mond, unter der Liste läuft er weich aus. Im Lesebereich keine Kratzer */
+@media (min-width: 900px) { .fq-ort .ab-korn { -webkit-mask: linear-gradient(90deg, #000 14%, rgb(0 0 0 / .1) 42%); mask: linear-gradient(90deg, #000 14%, rgb(0 0 0 / .1) 42%); } .s-fragen .lb-licht { -webkit-mask: linear-gradient(90deg, #000 20%, rgb(0 0 0 / .4) 38%, rgb(0 0 0 / .08) 58%); mask: linear-gradient(90deg, #000 20%, rgb(0 0 0 / .4) 38%, rgb(0 0 0 / .08) 58%); } }
+@media (max-width: 899.98px) { .fq-ort .ab-korn { -webkit-mask: linear-gradient(#000 280px, rgb(0 0 0 / .12) 460px); mask: linear-gradient(#000 280px, rgb(0 0 0 / .12) 460px); } }
+/* Schmale hohe Fenster (900 bis ca. 1080 px): Kleintext hat Mindestgröße und rückt in den freien Raum darunter, damit er die große Schrift nicht berührt */
+@media (min-width: 900px) and (max-aspect-ratio: 6/5) { .sa-rest, .sa-fakt { translate: 0 min(64px, calc(50vh - 450 * var(--k) - 8px)); } .sz .or-e { bottom: calc(28 * var(--k) - min(44px, 50vh - 450 * var(--k) - 8px)); } }
+/* Saison und Bonus: Die Sonne steht rechts über dem Bild (gleiche Stelle wie in leben.js). Das Meerbild ist dafür größer gelegt: --bs = Breite, Sonne im Bild bei 67 %, Horizont bei 52,75 % der Höhe. Abend und Nacht dunkeln dasselbe Bild nur ab, die Quelle bleibt stehen */
+@media (min-width: 900px) {
+  .s-wann { --bs: calc(1.45 * max(100vw, 160vh)); background-size: var(--bs) auto; background-position: calc(88vw - .67 * var(--bs)) calc(52.5vh - .3297 * var(--bs)); }
+  .s-wann .wn-abend { background: linear-gradient(rgb(4 40 70 / .66), rgb(4 40 70 / .54) 7vh, transparent 20vh), linear-gradient(100deg, rgb(3 34 62 / .88), rgb(4 46 78 / .7) 45%, rgb(16 62 84 / .4) 74%, rgb(24 66 82 / .3)); } .s-wann .wn-nacht { background: linear-gradient(100deg, rgb(3 24 48 / .74), rgb(3 28 54 / .56) 55%, rgb(8 34 54 / .4)); }
+  .s-wann .fl::before { background: radial-gradient(ellipse 15% 27% at 57% 57%, rgb(5 46 76 / .5), rgb(5 46 76 / .3) 55%, transparent), radial-gradient(ellipse 34% 46% at 34% 46%, rgb(5 52 84 / .64), rgb(5 52 84 / .44) 50%, rgb(5 52 84 / .14) 80%, transparent); }
+  .wn-sonne::before { width: 2.2em; height: 2.2em; background: radial-gradient(closest-side, rgb(255 222 130 / .24), rgb(255 214 110 / .08) 55%, transparent); }
+  .sz .fl .wn-dunkel { inset: 0; clip-path: url(#wn-schnitt); color: var(--tinte); pointer-events: none; }
+  .s-bonus { --bs: calc(1.5 * max(100vw, 160vh)); background-size: auto, auto, auto, var(--bs) auto; background-position: 0 0, 0 0, 0 0, calc(97vw - .67 * var(--bs)) calc(52.5vh - .3297 * var(--bs)); }
+}
+
+/* ===== Finalpass 31.12.2026 (Sicherung: sicherung/2026-12-31-finalpass-vorher/) ===== */
+/* Satz: Das Wandlicht setzt weich ein. Vorher begann es mit einer waagerechten Kante quer durch das Gelb */
+.s-satz .lb-licht { -webkit-mask: linear-gradient(transparent, #000 30vh); mask: linear-gradient(transparent, #000 30vh); }
+@media (max-width: 899.98px) {
+  /* Job: Das Licht des Meerbilds lag als heller Streifen am linken Rand, darin verloren „J“ und „auf einen Blick“ ihren Kontrast und das Kapitel sah beim Hereinkommen wie ein versetztes Rechteck aus. Jetzt trägt ein gleichmäßiges Blau die Schrift, „Der“ ist papierweiß */
+  .s-job { background-image: linear-gradient(transparent 58%, rgb(3 44 78 / .72) 78%), linear-gradient(90deg, rgb(6 76 112 / .8), rgb(6 76 112 / .62) 52%), url(/my-mallorca-summer-vorschau/probe/bilder/sz-tag-links.webp); } .sz .jo-der { color: var(--papier); }
+  /* Saison und Bonus: Lichtbahnen laufen nach unten aus, im Abend der Saison werden sie leise */
+  .s-wann .lb-licht { opacity: calc(1 - .78 * var(--abend, 0)); -webkit-mask: linear-gradient(#000 40%, transparent 78%); mask: linear-gradient(#000 40%, transparent 78%); } .s-bonus .lb-licht { -webkit-mask: linear-gradient(#000 34%, transparent 70%); mask: linear-gradient(#000 34%, transparent 70%); }
+}
+@media (max-width: 899.98px) {
+  /* Galerie: Die Farblupe ist so groß wie ein Foto, bei jeder Breite (vorher feste 216 px, bei breiten Fenstern zu klein) */
+  .gl-wand .gl-ring { left: calc(-136.2 * var(--v)); top: calc(-181.6 * var(--v)); width: calc(272.4 * var(--v)); height: calc(363.2 * var(--v)); border-width: calc(13.9 * var(--v)); transform: translate(calc(113 * var(--v)), calc(491 * var(--v))); } .gl-wand .gl-farbe { clip-path: ellipse(calc(123.6 * var(--v)) calc(169 * var(--v)) at calc(113 * var(--v)) calc(491 * var(--v))); }
+}
+@media (max-width: 899.98px) { .sz .bo-o .lb-farbe { inset: 7px; } }   /* Farbe im Bonus-Fenster: am Handy deckungsgleich mit dem Foto */
+/* Menü: Neben „bewerben“ steht ein ruhiger zweiter Weg für alle, die erst etwas fragen wollen (derselbe Chat, ohne vorgeschriebenen Text) */
+.menue-mehr { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; }
+@media (max-width: 899.98px) and (orientation: portrait), (max-width: 899.98px) and (min-height: 500.02px) {
+  /* Niedrige Fenster (320 × 568): Die Zeilen richten sich nach der Höhe, damit die letzte Zeile ohne Scrollen erreichbar bleibt */
+  .menue { --zf: min(78px, calc((100svh - 226px) / 5.85), 20.4vw); }
+  /* Breite Fenster unter 900 px: Das WhatsApp-Oval behält seine Form und zieht sich nicht über die ganze Breite */
+  .menue-ab { justify-self: start; width: min(100%, 400px); }
+}
+@media (max-width: 899.98px) { .sz .wn-bis { display: block; width: fit-content; } }   /* „bis“ steht bei jeder Breite in einer eigenen Zeile. Daneben sinkt die Sonne, ohne ein Wort zu berühren */
+@media (min-width: 520px) and (max-width: 899.98px) { .sz .los, .pp-los .los, .sz .ge-ohne { max-width: 400px; } }   /* breite Fenster unter 900 px: Das WhatsApp-Oval bleibt ein Oval und wird kein Balken */
+/* Schluss am Handy: Das Gruppenfoto aus „Allein anreisen“ liegt im „o“, bis das WhatsApp-Zeichen übernimmt (handy.js). Ohne Skript unsichtbar */
+@media (max-width: 899.98px) { .s-los .lo-o { position: relative; left: auto; top: auto; overflow: hidden; isolation: isolate; } .s-los .lo-o .lo-bild { display: block; position: absolute; z-index: -1; left: 50%; top: 50%; width: 164%; aspect-ratio: 1; margin: -82% 0 0 -82%; border-radius: 50%; opacity: 0; pointer-events: none; background: url(/my-mallorca-summer-vorschau/probe/bilder/sz-team-warm-1024.webp) 50% 62% / 122% auto no-repeat; } }

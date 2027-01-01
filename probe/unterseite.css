@@ -1,0 +1,4 @@
+/* Alte Gestaltung nur noch als unterste Ebene, damit Menü und Hilfsklassen weiter greifen. .bw-neu startet ohne sie */
+@import url("/my-mallorca-summer-vorschau/entwurf-8/css/e8.css") layer(alt);
+@layer alt, neu;
+@layer neu { .bw-neu, .bw-neu *:not(svg, svg *) { all: revert; } .bw-neu *::before, .bw-neu *::after { all: revert; content: none; } }

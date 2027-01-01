@@ -1,0 +1,9 @@
+/* Fluss: gehört zu fluss.js. Abstände = Übergang (80vh) + Ruhe. Ohne JavaScript oder mit reduzierter Bewegung gilt kapitel.css */
+@media (min-width: 900px) {
+  .js .sz-weg.fluss .sz { margin-bottom: 52vh; } .js .sz-weg.fluss .s-satz { margin-bottom: 18vh; } .js .sz-weg.fluss .s-job { margin-bottom: 72vh; } .js .sz-weg.fluss .s-ort { margin-bottom: 84vh; } .js .sz-weg.fluss .s-wann { margin-bottom: 104vh; } .js .sz-weg.fluss .s-nacht { margin-bottom: 72vh; } .js .sz-weg.fluss .s-galerie { margin-bottom: 116vh; } .js .sz-weg.fluss .s-fragen { margin-bottom: 72vh; } .js .sz-weg.fluss .s-ablauf { margin-bottom: 226vh; } .js .sz-weg.fluss .s-allein, .js .sz-weg.fluss .s-los { margin-bottom: 0; } .js .fluss .al-halt { height: 135vh; }
+  .fluss .anker { position: relative; top: calc(96vh + 72px); } .fluss .al-nebel { display: none !important; }
+}
+.fl-ring { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; opacity: 0; }
+.fl-wisch { position: fixed; inset: 0; z-index: 80; visibility: hidden; pointer-events: none; background: #ffd257; }
+/* Weit entfernte Kapitel: Licht, Fotos und Zierflächen belegen keinen Grafikspeicher */
+.fluss .sz.fern :is(canvas, img, svg, [aria-hidden="true"]), .fluss .sz.fern::before, .fluss .sz.fern::after { visibility: hidden; } .fluss .sz.fern * { will-change: auto !important; }
